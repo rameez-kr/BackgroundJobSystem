@@ -14,5 +14,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\JobEngine\JobEngine.csproj" />
     <ProjectReference Include="..\..\src\JobEngine.Redis\JobEngine.Redis.csproj" />
+    <ProjectReference Include="..\..\src\JobEngine.Storage\JobEngine.Storage.csproj" />
   </ItemGroup>
 </Project>

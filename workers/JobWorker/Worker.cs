@@ -1,23 +1,51 @@
+using JobEngine;
+
 namespace JobWorker;
 
 public class Worker : BackgroundService
 {
+    private readonly IJobQueue _queue;
+    private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<Worker> _logger;
 
-    public Worker(ILogger<Worker> logger)
+    public Worker(IJobQueue queue, IServiceScopeFactory scopeFactory, ILogger<Worker> logger)
     {
+        _queue = queue;
+        _scopeFactory = scopeFactory;
         _logger = logger;
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        _logger.LogInformation("Job worker started");
+
         while (!stoppingToken.IsCancellationRequested)
         {
-            if (_logger.IsEnabled(LogLevel.Information))
+            try
             {
-                _logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
+                var message = await _queue.DequeueAsync(stoppingToken);
+                if (message is not null)
+                {
+                    using var scope = _scopeFactory.CreateScope();
+                    var executor = scope.ServiceProvider.GetRequiredService<IJobExecutor>();
+                    await executor.ExecuteAsync(message, stoppingToken);
+                }
+                else
+                {
+                    await Task.Delay(1000, stoppingToken);
+                }
             }
-            await Task.Delay(1000, stoppingToken);
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error processing job");
+                await Task.Delay(5000, stoppingToken);
+            }
         }
+
+        _logger.LogInformation("Job worker stopped");
     }
 }

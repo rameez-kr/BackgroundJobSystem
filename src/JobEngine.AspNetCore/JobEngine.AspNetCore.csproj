@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>JobEngine.AspNetCore</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>BackgroundJobSystem</Authors>
+    <Description>Hangfire-style background job processing for ASP.NET Core. Add the package, configure in one line, get a built-in dashboard and simple job API.</Description>
+    <PackageTags>background;jobs;queue;aspnetcore;dashboard;scheduler</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.11.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.11.0" />
+    <PackageReference Include="OpenTelemetry.Exporter.Console" Version="1.11.0" />
+    <ProjectReference Include="..\JobEngine\JobEngine.csproj" />
+    <ProjectReference Include="..\JobEngine.Redis\JobEngine.Redis.csproj" />
+    <ProjectReference Include="..\JobEngine.Storage\JobEngine.Storage.csproj" />
+  </ItemGroup>
+
+</Project>

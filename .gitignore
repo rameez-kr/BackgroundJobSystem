@@ -32,20 +32,6 @@ project.lock.json
 project.fragment.lock.json
 artifacts/
 
-# Node / Angular
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-dist/
-/tmp
-/out-tsc
-/bazel-out
-.angular/
-.sass-cache/
-coverage/
-*.tsbuildinfo
-
 # IDEs and editors
 .idea/
 .project
@@ -68,3 +54,8 @@ Thumbs.db
 # Environment / secrets
 *.env
 *.env.local
+
+# SQLite database
+*.db
+*.db-shm
+*.db-wal
